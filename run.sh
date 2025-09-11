@@ -4,9 +4,6 @@ FRONTEND_WEB_DIR="$PROJECT_ROOT/frontend-web"
 FRONTEND_DESKTOP_DIR="$PROJECT_ROOT/frontend-desktop"
 VENV_DIR="$PROJECT_ROOT/ebarml_env"
 
-# ------------------------------
-# Activate virtual environment
-# ------------------------------
 activate_venv() {
     if [ -f "$VENV_DIR/bin/activate" ]; then
         source "$VENV_DIR/bin/activate"
@@ -16,9 +13,6 @@ activate_venv() {
     fi
 }
 
-# ------------------------------
-# Functions for each app
-# ------------------------------
 run_backend() {
     echo "Starting Django backend..."
     cd "$BACKEND_DIR" || exit
@@ -39,9 +33,6 @@ run_frontend_desktop() {
     python main.py
 }
 
-# ------------------------------
-# Prompt user
-# ------------------------------
 choose_server() {
     echo "Which part of ebarml do you want to run?"
     echo "1) Django Backend"
@@ -55,7 +46,7 @@ choose_server() {
         2) run_frontend_web ;;
         3) run_frontend_desktop ;;
         4) echo "Exiting..."; exit 0 ;;
-        *) echo "Invalid choice"; exit 1 ;;
+        *) echo "Invalid choice"; choose_server ;;
     esac
 }
 
