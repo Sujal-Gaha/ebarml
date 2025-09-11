@@ -14,20 +14,20 @@ activate_venv() {
 }
 
 run_backend() {
-    echo "Starting Django backend..."
+    echo "Starting backend..."
     cd "$BACKEND_DIR" || exit
     activate_venv
     python manage.py runserver
 }
 
 run_frontend_web() {
-    echo "Starting React frontend..."
+    echo "Starting web app..."
     cd "$FRONTEND_WEB_DIR" || exit
     npm run dev
 }
 
 run_frontend_desktop() {
-    echo "Starting Tkinter desktop app..."
+    echo "Starting desktop app..."
     cd "$FRONTEND_DESKTOP_DIR" || exit
     activate_venv
     python main.py
@@ -35,9 +35,9 @@ run_frontend_desktop() {
 
 choose_server() {
     echo "Which part of ebarml do you want to run?"
-    echo "1) Django Backend"
-    echo "2) React Frontend"
-    echo "3) Tkinter Desktop App"
+    echo "1) Backend"
+    echo "2) Frontend Web"
+    echo "3) Frontend Desktop"
     echo "4) Exit"
     read -rp "Enter choice [1-4]: " choice
 

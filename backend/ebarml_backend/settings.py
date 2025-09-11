@@ -58,7 +58,6 @@ WSGI_APPLICATION = "ebarml_backend.wsgi.application"
 
 
 # Database
-
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
