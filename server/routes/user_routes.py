@@ -1,4 +1,3 @@
-# routes/user_routes.py
 from flask_restx import Namespace, Resource, fields
 from models import db
 from models.user import User as UserModel

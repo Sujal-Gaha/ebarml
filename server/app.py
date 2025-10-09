@@ -4,30 +4,22 @@ from flask_cors import CORS
 from config import config
 from models import db
 from routes import register_namespaces
-from flask_restx import Api
 
 def create_app(config_name='development'):
     """Application factory"""
     app = Flask(__name__)
     
-    # Load configuration
     app.config.from_object(config[config_name])
     
-    # Enable CORS
     CORS(app)
     
-    # Initialize database
     db.init_app(app)
     
-    # Register blueprints
-    # register_blueprints(app)
     api = register_namespaces(app)
     
-    # Create tables
     with app.app_context():
         db.create_all()
    
-    # Root route
     @app.route('/')
     def home():
         return jsonify({
