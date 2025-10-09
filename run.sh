@@ -1,5 +1,5 @@
 PROJECT_ROOT="$HOME/programming/personal/ebarml"
-BACKEND_DIR="$PROJECT_ROOT/backend"
+BACKEND_DIR="$PROJECT_ROOT/server"
 FRONTEND_WEB_DIR="$PROJECT_ROOT/frontend-web"
 FRONTEND_DESKTOP_DIR="$PROJECT_ROOT/frontend-desktop"
 VENV_DIR="$PROJECT_ROOT/ebarml_env"
@@ -13,11 +13,11 @@ activate_venv() {
     fi
 }
 
-run_backend() {
-    echo "Starting backend..."
+run_server() {
+    echo "Starting server..."
     cd "$BACKEND_DIR" || exit
     activate_venv
-    python manage.py runserver
+    python app.py
 }
 
 run_frontend_web() {
@@ -42,7 +42,7 @@ choose_server() {
     read -rp "Enter choice [1-4]: " choice
 
     case $choice in
-        1) run_backend ;;
+        1) run_server ;;
         2) run_frontend_web ;;
         3) run_frontend_desktop ;;
         4) echo "Exiting..."; exit 0 ;;
@@ -53,9 +53,9 @@ choose_server() {
 PARAM="$1"
 
 case $PARAM in
-    backend) run_backend ;;
+    server) run_server ;;
     frontend:web) run_frontend_web ;;
     frontend:desktop) run_frontend_desktop ;;
     "" ) choose_server ;;
-    *) echo "Invalid parameter. Use: backend | frontend | desktop" ; exit 1 ;;
+    *) echo "Invalid parameter. Use: server | frontend | desktop" ; exit 1 ;;
 esac
